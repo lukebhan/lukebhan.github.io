@@ -11,7 +11,7 @@ const description = 'About Luke Bhan, a PhD candidate at UC San Diego working at
 // bowtie diagram geometry
 const headLinks = [{ label: 'Research', href: '/research' }, ...links.filter((l) => l.href !== '/research_statement.pdf')];
 const rootY = (i) => 70 + i * 90;   // 3 foundations
-const domY = (j) => 88 + j * 72;    // 3 application domains
+const domY = (j) => 70 + j * 60;    // 4 application domains
 ---
 <Base title={title} description={description}>
   <Nav base="/" />
@@ -33,7 +33,7 @@ const domY = (j) => 88 + j * 72;    // 3 application domains
             <p set:html={a.bio}></p>
           </div>
           <figure class="bowtie">
-            <svg viewBox="0 0 760 320" role="img" aria-label="Foundations in physics, applied mathematics, and computer science feed my Ph.D. research, scientific ML and control theory, applied across PDE systems, robotics, and biological systems.">
+            <svg viewBox="0 0 760 320" role="img" aria-label="Foundations in physics, applied mathematics, and computer science feed my Ph.D. research, scientific ML and control theory, applied across PDE systems, robotics, biological systems, and the power grid.">
               {a.roots.map((r, i) => (
                 <>
                   <path d={`M234 ${rootY(i)} C 256 ${rootY(i)}, 256 160, 278 160`} fill="none" stroke="var(--hair)" stroke-width="1.5"></path>

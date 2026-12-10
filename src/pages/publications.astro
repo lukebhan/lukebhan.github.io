@@ -74,6 +74,26 @@ const ranked = [...all].sort((a, b) => rank(a) - rank(b) || Number(b.year) - Num
 // Show the zoom cue only on the first figure on the page; after that it reads as clickable.
 const firstThumb = ranked.find((p) => p.thumb || p.demo || p.video) || null;
 
+// List view: CV-style numbered citations, newest first, with preprints in their own group at the top.
+const LIST_GROUPS = [
+  { type: 'preprint', label: 'Preprints and papers under review', prefix: 'P' },
+  { type: 'journal', label: 'Journal articles', prefix: 'J' },
+  { type: 'conference', label: 'Conference papers', prefix: 'C' },
+  { type: 'workshop', label: 'Workshop papers', prefix: 'W' },
+];
+const STATUS_TAGS = new Set(['submitted', 'preprint', 'to appear']);
+const listGroups = LIST_GROUPS.map((g) => {
+  // Stable sort keeps the order of publications.json within a year. Oldest paper is number 1.
+  const items = all.filter((p) => p.type === g.type).sort((a, b) => Number(b.year) - Number(a.year));
+  return { ...g, items: items.map((p, i) => ({ p, num: `${g.prefix}${items.length - i}` })) };
+}).filter((g) => g.items.length);
+const venueLine = (p) =>
+  p.type === 'preprint' ? `Submitted to ${p.venue}, ${p.year}.`
+  : p.tag === 'to appear' ? `To appear in ${p.venue}, ${p.year}.`
+  : `${p.venue}, ${p.year}.`;
+const arxivId = (p) => { const a = (p.links || []).find((x) => x.label === 'arXiv'); return a ? a.href.split('/abs/')[1] : null; };
+const award = (p) => (p.tag && !STATUS_TAGS.has(p.tag) ? p.tag : null);
+
 const title = 'Publications · Luke Bhan';
 const description = 'Complete, searchable list of Luke Bhan’s publications in scientific machine learning and control. Filter by topic, grab the PDF, code, or BibTeX.';
 
@@ -95,10 +115,16 @@ const WAVE = '8,115 26,60 44,170 62,85 80,145 98,103 116,127 134,111 152,119 170
           <h2>Publications</h2>
         </div>
         <p class="pub-intro">
-          Filter by topic or search by title, author, or venue.
+          Search and filter the papers with figures, or switch to a plain numbered list.
           See also <a href="https://scholar.google.com/citations?user=T-djo_0AAAAJ&hl=en">Google Scholar</a>.
         </p>
 
+        <div class="viewtoggle" id="viewtoggle" role="group" aria-label="Publication view">
+          <button class="vbtn active" data-view="search" type="button" aria-pressed="true">Search view</button>
+          <button class="vbtn" data-view="list" type="button" aria-pressed="false">List view</button>
+        </div>
+
+        <div id="view-search">
         <div class="pubtools">
           <input id="pubsearch" class="pubsearch" type="search" placeholder="Search title, author, venue…" aria-label="Search publications" autocomplete="off" />
           <div class="filterbar" id="filterbar" role="group" aria-label="Filter publications">
@@ -184,6 +210,30 @@ const WAVE = '8,115 26,60 44,170 62,85 80,145 98,103 116,127 134,111 152,119 170
         </div>
 
         <p class="noresult" id="noresult" hidden>No papers match. Try a different topic or search.</p>
+        </div>
+
+        <div id="view-list" hidden>
+          {listGroups.map((g) => (
+            <section class="cite-group">
+              <h3 class="cite-head">{g.label}</h3>
+              <ol class="cite-list">
+                {g.items.map(({ p, num }) => (
+                  <li class="cite">
+                    <span class="cite-num">[{num}]</span>
+                    <span class="cite-body">
+                      {p.authors.map((a, i) => <>{i > 0 ? ', ' : ''}<span class={a.me ? 'me' : ''}>{a.name}</span>{a.star && <sup class="eqstar">*</sup>}</>)}.
+                      {' '}“{p.url ? <a href={p.url}>{p.title}</a> : p.title}.”
+                      {' '}<span class="cite-venue">{venueLine(p)}</span>
+                      {arxivId(p) && <>{' '}<a class="cite-arxiv" href={`https://arxiv.org/abs/${arxivId(p)}`}>arXiv {arxivId(p)}</a>.</>}
+                      {award(p) && <>{' '}<span class="cite-award">{award(p)}.</span></>}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ))}
+          {all.some((p) => p.authors.some((a) => a.star)) && <p class="eqnote"><sup class="eqstar">*</sup> Equal contribution</p>}
+        </div>
         <p class="rs-back"><a href="/#top">← Back to home</a></p>
       </div>
     </section>
@@ -273,6 +323,26 @@ const WAVE = '8,115 26,60 44,170 62,85 80,145 98,103 116,127 134,111 152,119 170
   const q0 = new URLSearchParams(location.search).get('q');
   if (q0) { search.value = q0; apply(); }
 
+  // View toggle: search view (cards, default) or list view (numbered citations). #list links to the list.
+  const vt = document.getElementById('viewtoggle');
+  const views = { search: document.getElementById('view-search'), list: document.getElementById('view-list') };
+  function setView(v) {
+    Object.entries(views).forEach(([k, el]) => (el.hidden = k !== v));
+    vt.querySelectorAll('.vbtn').forEach((b) => {
+      const on = b.dataset.view === v;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    // Pause card videos while they are hidden, resume when the search view returns.
+    document.querySelectorAll('.pthumb video').forEach((x) => { if (v === 'list') x.pause(); else if (x.hasAttribute('autoplay')) x.play().catch(() => {}); });
+  }
+  vt.addEventListener('click', (e) => {
+    const b = e.target.closest('.vbtn');
+    if (!b) return;
+    setView(b.dataset.view);
+    history.replaceState(null, '', b.dataset.view === 'list' ? '#list' : location.pathname + location.search);
+  });
+  if (location.hash === '#list' && !q0) setView('list');
+
   document.querySelectorAll('.cite-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const panel = btn.closest('.pbody').querySelector('.pbib');
@@ -346,6 +416,30 @@ const WAVE = '8,115 26,60 44,170 62,85 80,145 98,103 116,127 134,111 152,119 170
 
 <style>
   .pub-intro { font-size: 15.5px; color: var(--muted); line-height: 1.55; margin: 0 0 18px; max-width: 48em; }
+
+  /* view toggle */
+  .viewtoggle { display: inline-flex; margin: 0 0 20px; border: 1px solid var(--hair); border-radius: 999px; background: #fff; padding: 3px; }
+  .vbtn {
+    font-family: var(--mono); font-size: 12.5px; color: var(--muted); cursor: pointer;
+    padding: 7px 16px; border: 0; border-radius: 999px; background: transparent; transition: all .14s;
+  }
+  .vbtn.active { background: var(--ink); color: #fff; }
+
+  /* list view: numbered citations */
+  .cite-group + .cite-group { margin-top: 34px; }
+  .cite-group { padding: 0; border: 0; }
+  .cite-head {
+    font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--hair);
+  }
+  .cite-list { list-style: none; margin: 0; padding: 0; }
+  .cite { display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 9px 0; font-size: 15.5px; line-height: 1.55; }
+  .cite-num { font-family: var(--mono); font-size: 13px; color: var(--teal); padding-top: 2px; }
+  .cite-body { max-width: 52em; }
+  .cite-body .me { color: var(--ink); font-weight: 600; }
+  .cite-venue { font-style: italic; }
+  .cite-arxiv { font-family: var(--mono); font-size: 12.5px; }
+  .cite-award { color: var(--amber); font-weight: 600; }
 
   /* toolbar */
   .pubtools { margin: 0 0 28px; }

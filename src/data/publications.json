@@ -415,7 +415,7 @@
       "type": "journal",
       "venue": "Automatica",
       "year": "2026",
-      "tag": "provisionally accepted",
+      "tag": "to appear",
       "title": "Stabilization of Nonlinear Systems with Unknown Delays via Delay-Adaptive Neural Operator Approximate Predictors",
       "authors": [
         {
@@ -1378,10 +1378,9 @@
       "url": "https://doi.org/10.1016/j.ifacol.2018.07.022"
     },
     {
-      "type": "preprint",
+      "type": "journal",
       "venue": "Systems & Control Letters",
       "year": "2026",
-      "tag": "preprint",
       "title": "Families of Control-Cost-Parametrized Inverse-Optimal Universal Stabilizers",
       "authors": [
         {
@@ -1395,12 +1394,21 @@
       "tags": [
         "Neural operators"
       ],
-      "links": [],
+      "links": [
+        {
+          "label": "DOI",
+          "href": "https://doi.org/10.1016/j.sysconle.2026.106639"
+        },
+        {
+          "label": "arXiv",
+          "href": "https://arxiv.org/abs/2606.09047"
+        }
+      ],
       "pdf": "/papers/universal_stabilizers_paper.pdf",
       "thumb": "/figures/Families_of_Control_Cost_Parametrized_Inverse_Optimal_Universal_Stabilizers_Figure_3.png",
       "fig": 3,
       "caption": "An inverse-optimal controller is both stabilizing and optimal for a meaningful cost, but evaluating it exactly requires solving an optimization at every time step. This work constructs a whole family of such controllers parametrized by their control cost and approximates them with a neural operator that runs in a single forward pass. A non-holonomic unicycle starts from (<em>x</em>, <em>y</em>, <em>θ</em>) = (1, 1, π/4), with the green arrow marking the initial heading, under the exact inverse-optimal controller <em>u</em>*, its neural-operator approximation <em>û</em>*, and a nominal controller. The top left shows the closed-loop paths, where <em>u</em>* and <em>û</em>* nearly coincide, the top right the control effort, the bottom left the control Lyapunov function decaying to zero, and the bottom right the accumulated finite-horizon cost, where <em>û</em>* tracks the optimal <em>u</em>* to within a tiny margin.",
-      "url": "https://arxiv.org/abs/2606.09047"
+      "url": "https://doi.org/10.1016/j.sysconle.2026.106639"
     },
     {
       "type": "preprint",

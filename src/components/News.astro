@@ -1,0 +1,25 @@
+---
+import news from '../data/news.json';
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmt = (d) => { const [y, m] = d.split('-'); return `${MONTHS[+m - 1]} ${y}`; };
+// Newest month first. Entries within a month keep the order they have in news.json.
+const items = news.map((n, i) => ({ ...n, i })).sort((a, b) => b.date.localeCompare(a.date) || a.i - b.i);
+---
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head"><h2>Recent updates</h2></div>
+    <div class="news">
+      {items.map((n) => (
+        <>
+          <time class="news-date" datetime={n.date}>{fmt(n.date)}</time>
+          <span class="news-text" set:html={n.text}></span>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .news { display: grid; grid-template-columns: 90px auto; gap: 14px 18px; line-height: 1.6; font-size: 16px; }
+  .news-date { color: var(--indigo); font-weight: 700; white-space: nowrap; }
+</style>

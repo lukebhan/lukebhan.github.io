@@ -25,7 +25,7 @@
   "email": "lbhan@ucsd.edu",
   "location": "San Diego, CA",
   "tagline": "I build algorithms for <span class=\"hi\">controlling</span> physical systems that combine <span class=\"hm\">machine learning</span> with structure to provide <span class=\"hl\">provable</span> guarantees.",
-  "blurb": "Pure learning is fast but unaccountable, while classical control is rigorous but requires domain expertise and lacks scalability. My research fuses their strengths, building ultra-fast controllers for robots, vehicles, and biological systems that act in real time and provide theoretic performance guarantees.",
+  "intro": "I'm a Ph.D. candidate at UC San Diego in <b>Intelligent Systems, Robotics &amp; Control</b> (ECE), advised by <a href=\"https://yyshi.eng.ucsd.edu/\">Yuanyuan Shi</a> and <a href=\"http://flyingv.ucsd.edu/\">Miroslav Krstić</a>. My Ph.D. is supported by the <a href=\"https://www.krellinst.org/csgf/\">DOE Computational Science Graduate Fellowship</a>.",
   "availability": "I am on the academic job market this year and excited to find the right fit. I'd love to connect, reach me at <a href=\"mailto:lbhan@ucsd.edu\">lbhan@ucsd.edu</a>.",
   "quickLinks": [
     {
@@ -110,7 +110,7 @@
             "title": "Stabilization of Nonlinear Systems with Unknown Delays via Delay-Adaptive Neural Operator Approximate Predictors",
             "venue": "Automatica",
             "year": "2026",
-            "status": "provisionally accepted"
+            "status": "to appear"
           }
         ]
       },
@@ -205,6 +205,41 @@
     "lead": "The power of modern neural networks is clear, but physical systems cannot go into the real world without guarantees on performance and safety. My research makes black-box neural networks deployable for real systems. I tell the engineer exactly how accurately to train their controller and, from the loss it reaches, the closed-loop performance it will achieve, and how gracefully that degrades as the network's error grows.",
     "thrusts": [
       {
+        "key": "energy",
+        "kicker": "Energy systems",
+        "title": "Foundation models for power-grid optimization",
+        "idea": "I developed GridSFM to accelerate AC optimal power flow, which means choosing generation and voltage settings that meet demand at low cost while respecting grid constraints. A graph neural network, pretrained across 54 grid topologies, maps grid structure, parameters, and loads to approximate control settings. Physics-informed fine-tuning uses power-flow equations, generation cost, and constraint penalties to adapt the model to a specific grid. Its predictions can warm-start an AC-OPF solver or initialize a projection onto the feasible set, with a local theorem specifying when that projection is unique and remains in the same feasible component as a nearby optimum. With 100 solved fine-tuning scenarios, GridSFM adapts to grids excluded from pretraining. On a 10,000-bus benchmark, its warm starts reduce median solver iterations by 3.3× relative to a cold start.",
+        "papers": [
+          {
+            "title": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow",
+            "venue": "IEEE Transactions on Power Systems",
+            "year": "2026",
+            "href": "https://arxiv.org/abs/2609.30173",
+            "status": "submitted"
+          }
+        ],
+        "result": {
+          "aspect": "1898 / 1357",
+          "bg": "#ffffff",
+          "items": [
+            {
+              "type": "image",
+              "src": "/figures/gridsfm_figure_3.png",
+              "alt": "A blue GridSFM prediction projected onto a feasible region near a local optimum, beside a second disconnected feasible component. The orange neighborhood marks the local projection guarantee.",
+              "caption": "Figure 3. A learned prediction (blue) can lie outside the feasible set. Projection returns a physically feasible point. Under the theorem’s regularity assumptions, predictions sufficiently close to a local optimum have a unique projection in the same feasible component as that optimum.",
+              "paper": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow"
+            },
+            {
+              "type": "image",
+              "src": "/figures/gridsfm_figure_4.png",
+              "alt": "Generation-cost percentage error versus grid size for 31 synthetic US and 23 PGLib topologies, spanning 500 to 4,000 buses.",
+              "caption": "Figure 4. Each marker shows generation-cost error on held-out operating scenarios for one of 54 pretraining grid topologies. The model is evaluated without per-grid fine-tuning, and error remains approximately constant as grid size grows from 500 to 4,000 buses.",
+              "paper": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow"
+            }
+          ]
+        }
+      },
+      {
         "key": "foundations",
         "kicker": "Foundations",
         "title": "Design of deployable ML systems, with closed-loop performance guarantees",
@@ -234,7 +269,7 @@
             "venue": "Automatica",
             "year": "2026",
             "href": "https://arxiv.org/abs/2509.26443",
-            "status": "provisionally accepted"
+            "status": "to appear"
           }
         ],
         "result": {
@@ -378,41 +413,6 @@
             }
           ]
         }
-      },
-      {
-        "key": "energy",
-        "kicker": "Energy systems",
-        "title": "Foundation models for power-grid optimization",
-        "idea": "I developed GridSFM to accelerate AC optimal power flow, which means choosing generation and voltage settings that meet demand at low cost while respecting grid constraints. A graph neural network, pretrained across 54 grid topologies, maps grid structure, parameters, and loads to approximate control settings. Physics-informed fine-tuning uses power-flow equations, generation cost, and constraint penalties to adapt the model to a specific grid. Its predictions can warm-start an AC-OPF solver or initialize a projection onto the feasible set, with a local theorem specifying when that projection is unique and remains in the same feasible component as a nearby optimum. With 100 solved fine-tuning scenarios, GridSFM adapts to grids excluded from pretraining. On a 10,000-bus benchmark, its warm starts reduce median solver iterations by 3.3× relative to a cold start.",
-        "papers": [
-          {
-            "title": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow",
-            "venue": "IEEE Transactions on Power Systems",
-            "year": "2026",
-            "href": "https://arxiv.org/abs/2609.30173",
-            "status": "submitted"
-          }
-        ],
-        "result": {
-          "aspect": "1898 / 1357",
-          "bg": "#ffffff",
-          "items": [
-            {
-              "type": "image",
-              "src": "/figures/gridsfm_figure_3.png",
-              "alt": "A blue GridSFM prediction projected onto a feasible region near a local optimum, beside a second disconnected feasible component. The orange neighborhood marks the local projection guarantee.",
-              "caption": "Figure 3. A learned prediction (blue) can lie outside the feasible set. Projection returns a physically feasible point. Under the theorem’s regularity assumptions, predictions sufficiently close to a local optimum have a unique projection in the same feasible component as that optimum.",
-              "paper": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow"
-            },
-            {
-              "type": "image",
-              "src": "/figures/gridsfm_figure_4.png",
-              "alt": "Generation-cost percentage error versus grid size for 31 synthetic US and 23 PGLib topologies, spanning 500 to 4,000 buses.",
-              "caption": "Figure 4. Each marker shows generation-cost error on held-out operating scenarios for one of 54 pretraining grid topologies. The model is evaluated without per-grid fine-tuning, and error remains approximately constant as grid size grows from 500 to 4,000 buses.",
-              "paper": "GridSFM: A Foundation Model for Solving AC Optimal Power Flow"
-            }
-          ]
-        }
       }
     ]
   },
@@ -499,6 +499,10 @@
       {
         "label": "Biological systems",
         "color": "#b0436b"
+      },
+      {
+        "label": "Power grid",
+        "color": "#9C6410"
       }
     ],
     "service": [

@@ -1,0 +1,58 @@
+[
+  {
+    "date": "2026-12",
+    "text": "Gave a talk in Steven Low's group at Caltech. Thank you to Steven and the whole group for hosting!"
+  },
+  {
+    "date": "2026-11",
+    "text": "Gave an invited talk, <a href=\"https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89639\">Neural Operators in Feedback Loops: Preserving Stability Guarantees with Black-Box Controllers</a>, at the SIAM Conference on Mathematics of Data Science (MDS26) as part of the symposium “Blending Data Assimilation and Control”. Thank you to Florian Wolf and Edoardo Calvello for organizing and for the invitation!"
+  },
+  {
+    "date": "2026-11",
+    "text": "Happy to be selected for the <a href=\"https://datascience.uchicago.edu/research/postdoctoral-programs/rising-stars\">Rising Stars in Data Science</a> workshop at the University of Chicago! Thank you to all the faculty and staff for the wonderful event."
+  },
+  {
+    "date": "2026-10",
+    "text": "Excited that our paper <a href=\"https://arxiv.org/abs/2509.26443\">Stabilization of Nonlinear Systems with Unknown Delays via Delay-Adaptive Neural Operator Approximate Predictors</a> was accepted to Automatica! We learn the delay-compensating predictor with a neural operator and adapt the delay estimate online, stabilizing nonlinear systems whose input delay is unknown."
+  },
+  {
+    "date": "2026-10",
+    "text": "Excited that our paper with Miroslav Krstić, <a href=\"https://doi.org/10.1016/j.sysconle.2026.106639\">Families of Control-Cost-Parametrized Inverse-Optimal Universal Stabilizers</a>, was accepted to Systems &amp; Control Letters! We construct a whole family of inverse-optimal stabilizers parametrized by their control cost and approximate them with a neural operator that runs in a single forward pass."
+  },
+  {
+    "date": "2026-10",
+    "text": "Honored to receive the IEEE TC DPS Best Student Paper Prize for <a href=\"/publications?q=Delay-Adaptive%20Control%20of%20Nonlinear%20Systems%20with%20Approximate%20Neural%20Operator%20Predictors\">Delay-Adaptive Control of Nonlinear Systems with Approximate Neural Operator Predictors</a>! The prize is given annually by the IEEE Technical Committee on Distributed Parameter Systems for the best student-led paper."
+  },
+  {
+    "date": "2026-10",
+    "text": "Excited to share our new preprint, <a href=\"https://arxiv.org/abs/2610.08764\">Rapid Fredholm Stabilization of the Kuramoto–Sivashinsky Equation with Unrestricted, Spatially-Varying Anti-Diffusion</a>! We add a second boundary input that restores controllability, so a Fredholm backstepping design can stabilize the equation at any chosen decay rate, and we prove the gain can be learned by a neural operator."
+  },
+  {
+    "date": "2026-09",
+    "text": "Excited to share our new preprint, <a href=\"https://arxiv.org/abs/2609.30173\">GridSFM: A Foundation Model for Solving AC Optimal Power Flow</a>! Built during my internship at Microsoft, GridSFM is a 15M-parameter model pretrained across 54 power grids that fine-tunes to a new grid from just 100 solved cases and warm-starts solvers with far fewer iterations."
+  },
+  {
+    "date": "2026-07",
+    "text": "Excited that three papers were accepted to the IEEE Conference on Decision and Control (CDC) 2026! They are <a href=\"https://doi.org/10.1109/LCSYS.2026.3698435\">Sampling-Horizon Neural Operator Predictors for Nonlinear Control under Delayed Inputs</a>, <a href=\"https://arxiv.org/abs/2604.03892\">Lotka–Sharpe Neural Operators for Control of Population PDEs</a>, and <a href=\"https://arxiv.org/abs/2603.29117\">Neural-Approximated Time-Varying Prediction Horizons for Linear Predictor Feedback under Time-Varying Delays</a>. Congratulations to Peter, whose undergraduate research led to the first of these. See you in Honolulu!"
+  },
+  {
+    "date": "2026-06",
+    "text": "Presented a late-breaking results poster on <a href=\"https://doi.org/10.1109/LCSYS.2026.3698435\">Sampling-Horizon Neural Operator Predictors for Nonlinear Control under Delayed Inputs</a> at the Learning for Dynamics and Control Conference (L4DC) at the University of Southern California."
+  },
+  {
+    "date": "2026-06",
+    "text": "Started as a Research Scientist Intern at Microsoft! I will be spending the summer building foundation models for the power grid."
+  },
+  {
+    "date": "2026-05",
+    "text": "Co-organized the <a href=\"https://acc-2026-ai-for-pde-workshop.vercel.app/\">PDE-AI Workshop</a> on AI for Modeling, Control, and Optimization of PDEs at the American Control Conference (ACC) in New Orleans, where I also gave a talk on “Neural Operators for Control of Nonlinear Delay Systems”. Thank you to my co-organizers and to all the speakers and attendees for a great day!"
+  },
+  {
+    "date": "2026-05",
+    "text": "Our paper <a href=\"https://arxiv.org/abs/2509.17131\">Delay Compensation of Multi-Input Distinct Delay Nonlinear Systems via Neural Operators</a> was presented at ACC 2026. Congratulations to Filip, who led this work as an undergraduate!"
+  },
+  {
+    "date": "2026-03",
+    "text": "Gave a seminar at the University of Washington, hosted by Baosen Zhang. Thank you to Baosen and his group for hosting!"
+  }
+]
